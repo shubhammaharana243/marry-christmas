@@ -1,0 +1,286 @@
+/* Base Theme & Custom Typography */
+        :root {
+            --gold: #f5d061;
+            --gold-bright: #fff1a8;
+            --crimson: #c1121f;
+            --crimson-light: #e63946;
+            --evergreen: #0b2e1e;
+            --midnight: #05101d;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 50% 15%, #123828 0%, #0a201b 42%, #05101d 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-festive {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Shimmering Gold Text Effect */
+        .gold-shimmer {
+            background: linear-gradient(
+                110deg,
+                #c69320 0%,
+                #f5d061 25%,
+                #fff8d6 50%,
+                #f5d061 75%,
+                #c69320 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+            filter: drop-shadow(0 4px 18px rgba(245, 208, 97, 0.35));
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(11, 29, 36, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(245, 208, 97, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Animated Fairy Lights */
+        .lights-wire {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 48px;
+            z-index: 40;
+            pointer-events: none;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+
+        .lights-wire::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: -5%;
+            width: 110%;
+            height: 22px;
+            border-bottom: 2px solid #2b2b2b;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bulb {
+            position: relative;
+            width: 12px;
+            height: 18px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin-top: 22px;
+            z-index: 1;
+            animation: twinkle 1.8s infinite alternate;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 3px;
+            width: 6px;
+            height: 6px;
+            background: #222;
+            border-radius: 2px;
+        }
+
+        .bulb:nth-child(4n+1) { background: #ff595e; box-shadow: 0 0 14px #ff595e, 0 0 28px #ff595e; animation-delay: 0.1s; }
+        .bulb:nth-child(4n+2) { background: #f5d061; box-shadow: 0 0 14px #f5d061, 0 0 28px #f5d061; animation-delay: 0.6s; }
+        .bulb:nth-child(4n+3) { background: #4ade80; box-shadow: 0 0 14px #4ade80, 0 0 28px #4ade80; animation-delay: 1.1s; }
+        .bulb:nth-child(4n+4) { background: #fff1a8; box-shadow: 0 0 14px #fff1a8, 0 0 28px #fff1a8; animation-delay: 1.5s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Christmas Tree Animations */
+        .star-glow {
+            animation: starPulse 2s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+
+        @keyframes starPulse {
+            from { filter: drop-shadow(0 0 8px #f5d061); transform: scale(0.95); }
+            to { filter: drop-shadow(0 0 22px #fff1a8); transform: scale(1.08); }
+        }
+
+        .ornament {
+            animation: ornamentGlow 2.4s infinite alternate;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .ornament:hover {
+            transform: scale(1.28);
+        }
+
+        @keyframes ornamentGlow {
+            0% { opacity: 0.72; }
+            100% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+        }
+
+        /* Prominent Interactive Gift Box Animations */
+        .gift-wrapper {
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: giftFloat 3.2s ease-in-out infinite;
+        }
+
+        .gift-wrapper:hover {
+            animation-play-state: paused;
+            transform: translateY(-10px) scale(1.06);
+        }
+
+        .gift-wrapper.gift-open {
+            animation: none;
+            transform: scale(1.02);
+        }
+
+        @keyframes giftFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .gift-lid {
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.55s ease;
+            transform-origin: 18px 58px;
+        }
+
+        .gift-open .gift-lid {
+            transform: translate(-36px, -78px) rotate(-42deg);
+            opacity: 0;
+        }
+
+        .gift-halo {
+            transition: opacity 0.5s ease, transform 0.6s ease;
+        }
+
+        .gift-open .gift-halo {
+            opacity: 1;
+            transform: scale(1.35);
+        }
+
+        /* Modal Entrance Animation */
+        .card-modal-content {
+            transform: scale(0.85) translateY(20px);
+            opacity: 0;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+        }
+
+        #greetingModal.show .card-modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* Confetti Particle */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 70;
+            border-radius: 2px;
+        }
+
+        /* Music Toggle Active Glow */
+        .music-playing {
+            box-shadow: 0 0 22px rgba(245, 208, 97, 0.65);
+            border-color: #f5d061 !important;
+        }
+
+                /* Music Permission Popup */
+        .music-popup {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+        }
+
+        .music-popup-box {
+            width: 90%;
+            max-width: 450px;
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 24px;
+
+            background: #0b1d24;
+            border: 1px solid rgba(245, 208, 97, 0.5);
+
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+
+            animation: popupShow 0.5s ease;
+        }
+
+        .popup-icon {
+            font-size: 55px;
+            color: #f5d061;
+            margin-bottom: 15px;
+        }
+
+        .music-popup-box h2 {
+            color: #fff1a8;
+            font-size: 23px;
+            font-weight: 600;
+            margin-bottom: 28px;
+        }
+
+        .popup-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .popup-buttons button {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesMusic {
+            background: #f5d061;
+            color: #05101d;
+            border: none;
+        }
+
+        #noMusic {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #f5d061;
+        }
+
+        .popup-buttons button:hover {
+            transform: scale(1.08);
+        }
+
+        @keyframes popupShow {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
