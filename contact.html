@@ -128,24 +128,78 @@
     <div id="contactToast" class="toast" role="status" aria-live="polite">Message sent!</div>
 
     <script>
+        
         const contactForm = document.getElementById("contactForm");
         const contactToast = document.getElementById("contactToast");
+
         let toastTimer = null;
 
         function showToast(msg) {
             if (!contactToast) return;
+
             contactToast.textContent = msg;
             contactToast.classList.add("show");
+
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => contactToast.classList.remove("show"), 2600);
+
+            toastTimer = setTimeout(() => {
+                contactToast.classList.remove("show");
+            }, 2600);
         }
 
-        contactForm?.addEventListener("submit", (e) => {
+        contactForm?.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const name = document.getElementById("contactName")?.value.trim() || "Friend";
-            showToast(`Thanks ${name}! Message received ✨`);
-            contactForm.reset();
+
+            const submitButton = contactForm.querySelector(
+                'button[type="submit"]'
+            );
+
+            const name = document.getElementById("contactName").value.trim();
+            const email = document.getElementById("contactEmail").value.trim();
+            const topic = document.getElementById("contactTopic").value;
+            const message = document.getElementById("contactMessage").value.trim();
+
+            if (!message) {
+                showToast("Please enter your message!");
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+
+            try {
+                const response = await fetch("/api/feedback", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        topic,
+                        message
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.ok) {
+                    throw new Error("Message sending failed");
+                }
+
+                showToast(`Thanks ${name}! Message sent ✨`);
+                contactForm.reset();
+
+            } catch (error) {
+                console.error(error);
+                showToast("Failed to send message. Try again!");
+
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Send Message ✉️";
+            }
         });
+
     </script>
 </body>
 </html>
