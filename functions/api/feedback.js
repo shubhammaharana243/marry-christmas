@@ -63,7 +63,7 @@ ${message}
 
     } catch (error) {
         return Response.json(
-            { ok: false, error: "Something went wrong." },
+            { ok: false, error: error?.message || "Something went wrong." },
             { status: 500 }
         );
     }
