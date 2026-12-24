@@ -247,7 +247,7 @@ const celebrationBanner = document.getElementById("celebrationBanner");
 const christmasCelebration = document.getElementById("christmasCelebration");
 const giftSection = document.getElementById("giftSection");
 
-const christmasTargetMs = new Date(new Date().getFullYear(), 11, 25,0, 0).getTime();
+const christmasTargetMs = new Date(new Date().getFullYear(), 11, 24,20,39, 0).getTime();
 let countdownIntervalId = null;
 let hasCelebratedCountdown = false;
 
@@ -657,7 +657,7 @@ const hypeCountEl = document.getElementById("hypeCount");
 let hypeCount = 0;
 let animating67 = false;
 
-const audio67 = new Audio("music/do67.mp3");
+const audio67 = new Audio("assets/music/do67.mp3");
 audio67.preload = "auto";
 audio67.volume = 0.8; // adjust 0.0 to 1.0 as needed
 
@@ -689,7 +689,7 @@ function trigger67(playSound = true) {
         audio67.play().catch((err) => {
             // Browser autoplay policy blocks audio until a user gesture occurs,
             // or the path may be wrong if served from a subpath.
-            console.warn("Could not play music/do67.mp3:", err);
+            console.warn("Could not play assets/music/do67.mp3:", err);
         });
     }
 
