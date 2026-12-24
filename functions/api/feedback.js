@@ -53,11 +53,16 @@ ${message}
         const result = await telegramResponse.json();
 
         if (!telegramResponse.ok || !result.ok) {
-            return Response.json(
-                { ok: false, error: "Telegram delivery failed." },
-                { status: 502 }
-            );
-        }
+        return Response.json(
+            {
+                ok: false,
+                error: "Telegram delivery failed.",
+                telegramStatus: telegramResponse.status,
+                telegramDescription: result?.description || "No description"
+            },
+            { status: 502 }
+        );
+}
 
         return Response.json({ ok: true });
 
