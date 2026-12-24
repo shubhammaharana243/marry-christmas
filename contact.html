@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — Merry Christmas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="faah.css">
+    <style>
+        /* Override faah.css scroll lock for this standalone page */
+        html, body {
+            height: auto !important;
+            min-height: 100%;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+    </style>
+</head>
+<body class="bg-[#05101d] text-slate-100 min-h-screen antialiased selection:bg-amber-400/30 selection:text-amber-100">
+    <header class="site-header">
+        <nav>
+            <div class="navbar">
+                <a href="index.html" class="logo cursor no-underline text-xl" title="Back to experience">💀</a>
+                <div class="nav-opt">
+                    <a href="index.html" class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-[10px] bg-white/10 hover:bg-white/20 text-white transition">
+                        ← Back to Slides
+                    </a>
+                    <p class="cursor">Contact US</p>
+                    <a href="dev.html" class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-[10px] bg-white/10 hover:bg-white/20 text-white transition">
+                        Dev
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-28 pb-16 flex flex-col gap-6">
+        <!-- Hero -->
+        <section class="glass-card rounded-3xl p-7 sm:p-9 text-center">
+            <span class="inline-block text-[11px] uppercase tracking-[0.2em] text-amber-300 font-semibold mb-2">
+                Get In Touch
+            </span>
+            <h1 class="font-festive text-5xl sm:text-6xl gold-shimmer leading-none py-1">
+                Contact Us
+            </h1>
+            <p class="text-slate-300 text-sm mt-3 max-w-xl mx-auto">
+                Found a bug, want a custom holiday vibe, or just wanna say hi? Drop a message below.
+            </p>
+        </section>
+
+        <!-- Form + Direct Links -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Contact Form -->
+            <form id="contactForm" class="glass-card rounded-3xl p-6 sm:p-7 md:col-span-2 flex flex-col gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1.5">
+                        <label for="contactName" class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Name</label>
+                        <input id="contactName" name="name" type="text" required placeholder="Your name"
+                            class="w-full px-4 py-3 rounded-2xl bg-black/35 border border-amber-300/20 text-white text-sm outline-none focus:border-amber-300 transition">
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label for="contactEmail" class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Email</label>
+                        <input id="contactEmail" name="email" type="email" required placeholder="you@example.com"
+                            class="w-full px-4 py-3 rounded-2xl bg-black/35 border border-amber-300/20 text-white text-sm outline-none focus:border-amber-300 transition">
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label for="contactTopic" class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Topic</label>
+                    <select id="contactTopic" name="topic"
+                        class="w-full px-4 py-3 rounded-2xl bg-[#0b1d24] border border-amber-300/20 text-white text-sm outline-none focus:border-amber-300 transition">
+                        <option value="Feedback">General Feedback</option>
+                        <option value="Bug Report">Report a Bug</option>
+                        <option value="Collab">Collab / Custom Project</option>
+                        <option value="Other">Just Saying Hi</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label for="contactMessage" class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Message</label>
+                    <textarea id="contactMessage" name="message" rows="4" required placeholder="Write your message here..."
+                        class="w-full px-4 py-3 rounded-2xl bg-black/35 border border-amber-300/20 text-white text-sm outline-none focus:border-amber-300 transition resize-y"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="mt-1 px-6 py-3 rounded-full bg-amber-400 text-[#05101d] font-bold text-sm hover:brightness-105 active:scale-95 transition shadow-lg self-start">
+                    Send Message ✉️
+                </button>
+            </form>
+
+            <!-- Direct Info Card -->
+            <aside class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+                <div class="flex flex-col gap-4">
+                    <h2 class="text-xs uppercase tracking-[0.2em] text-emerald-300 font-semibold">Direct Channels</h2>
+
+                    <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10">
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400">Email</div>
+                        <a href="mailto:hello@example.com" class="text-sm font-mono text-amber-200 hover:underline break-all">
+                            hello@example.com
+                        </a>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10">
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400">GitHub</div>
+                        <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer"
+                            class="text-sm font-mono text-sky-300 hover:underline break-all">
+                            github.com/your-username
+                        </a>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10">
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400">Response Time</div>
+                        <div class="text-sm text-slate-200 mt-0.5">Usually within 24–48 hrs</div>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Built with festive vibes for the 2026 holiday drop.
+                </p>
+            </aside>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="contactToast" class="toast" role="status" aria-live="polite">Message sent!</div>
+
+    <script>
+        const contactForm = document.getElementById("contactForm");
+        const contactToast = document.getElementById("contactToast");
+        let toastTimer = null;
+
+        function showToast(msg) {
+            if (!contactToast) return;
+            contactToast.textContent = msg;
+            contactToast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => contactToast.classList.remove("show"), 2600);
+        }
+
+        contactForm?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("contactName")?.value.trim() || "Friend";
+            showToast(`Thanks ${name}! Message received ✨`);
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
