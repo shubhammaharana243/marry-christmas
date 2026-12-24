@@ -247,7 +247,7 @@ const celebrationBanner = document.getElementById("celebrationBanner");
 const christmasCelebration = document.getElementById("christmasCelebration");
 const giftSection = document.getElementById("giftSection");
 
-const christmasTargetMs = new Date(new Date().getFullYear(), 11, 24,20,39, 0).getTime();
+const christmasTargetMs = new Date(new Date().getFullYear(), 11, 25,0, 0).getTime();
 let countdownIntervalId = null;
 let hasCelebratedCountdown = false;
 
